@@ -117,6 +117,40 @@ def identify_job():
         searched=searched
     )
 
+@app.route("/update-job", methods=["POST"])
+def update_job():
+    job_id = request.form.get("job_id")
+    job_title = request.form.get("job_title")
+    min_salary = request.form.get("min_salary")
+    max_salary = request.form.get("max_salary")
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute(
+            """UPDATE HR_JOBS
+               SET JOB_TITLE = :job_title,
+                   MIN_SALARY = :min_salary,
+                   MAX_SALARY = :max_salary
+               WHERE JOB_ID = :job_id""",
+            {
+                "job_title": job_title,
+                "min_salary": min_salary,
+                "max_salary": max_salary,
+                "job_id": job_id
+            }
+        )
+
+        connection.commit()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "actionsuccess.html", message="Job information successfuly updated!"
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)

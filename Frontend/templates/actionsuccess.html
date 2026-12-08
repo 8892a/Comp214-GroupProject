@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Action Successful</title>
+</head>
+<body>
+
+    <div class="hr_menu_card">
+        <h1>Action Successful!</h1>
+
+        <h2>{{ message }}</h2>
+
+        <p class="label">Your changes have been saved successfully.</p>
+
+        <a href="{{ url_for('home') }}">
+            <button class="menu-button">Main Menu</button>
+        </a>
+    </div>
+
+</body>
+</html>
