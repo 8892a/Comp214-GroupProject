@@ -1,0 +1,43 @@
+h1 {
+    color:#3F76A6;
+    font-weight: bold;
+    font-size: 26px;
+    font-family:"Segoe UI", sans-serif;
+}
+
+h2 {
+        color:#2e577a;
+    font-weight: bold;
+    font-size: 20px;
+    font-family:"Segoe UI", sans-serif;
+}
+
+.hr_menu_card{
+    border: 1px solid #22496b;
+    border-radius: 15px;
+    background-color: rgba(63,188,166,0.3);
+    margin:300px;
+    padding:20px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.menu-button{
+    background-color: #1d4263;
+    color:white;
+    border:2px solid #6a8dab;
+    border-radius: 10px;
+    width: 200px;
+    height: 70px;
+    padding: 10px;
+    font-family: "Segoe UI", sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+body {
+    background-image: url("images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

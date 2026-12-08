@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>HR Management System</title>
+</head>
+<body>
+
+    <div class="hr_menu_card">
+        <h1>Main Menu</h1>
+        <h2>HR Management System</h2>
+
+        <a href="{{url_for('employee')}}">
+            <button class="menu-button">Employees</button>
+        </a>
+        <a href="{{url_for('job')}}">
+            <button class="menu-button">Jobs</button>
+        </a>
+        <a href="{{url_for('department')}}">
+            <button class="menu-button">Departments</button>
+        </a>
+    </div>
+
+</body>
+</html>
