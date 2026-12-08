@@ -2,16 +2,43 @@
 <html>
 <head>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>HR Management System</title>
+    <title>HR Management System - Jobs</title>
 </head>
 <body>
 
     <div class="hr_menu_card">
-        <h1>Job Menu</h1>
+        <h1>Jobs Management</h1>
         <h2>HR Management System</h2>
-        <a href="{{url_for('home')}}">
+
+        <a href="{{ url_for('home') }}">
             <button class="menu-button">Main Menu</button>
         </a>
+
+        <hr>
+
+        <h3>Find Job</h3>
+
+        <form method="POST" action="{{ url_for('identify_job') }}">
+            <label class="label">Enter Job ID:</label>
+            <input type="text" name="job_id" required>
+            <button type="submit" class="small-button">Search</button>
+        </form>
+
+        {% if job_title %}
+            <h3>Job_ID: {{ job_id }}</h3>
+            <h3>Job Title: {{ job_title }}</h3>
+            <h3>Min Salary: {{ min_salary }} </h3>
+            <h3>Max Salary: {{max_salary}}</h3>
+        {% elif searched and not job_title %}
+            <h3>Job ID not found.</h3>
+        {% endif %}
+
+        <hr>
+
+        <h3>Job Description</h3>
+        <h2>Update Description</h2>
+        <p class="label">The editable job information table will go here.</p>
+
     </div>
 
 </body>

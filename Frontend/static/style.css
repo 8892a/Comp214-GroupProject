@@ -12,6 +12,19 @@ h2 {
     font-family:"Segoe UI", sans-serif;
 }
 
+h3{
+    color:#203547e9;
+    font-weight: bold;
+    font-size: 16px;
+    font-family:"Segoe UI", sans-serif;
+}
+
+label{
+    color:#000000;
+    font-size: 14px;
+    font-family:"Segoe UI", sans-serif;
+}
+
 .hr_menu_card{
     border: 1px solid #22496b;
     border-radius: 15px;
@@ -29,6 +42,19 @@ h2 {
     border-radius: 10px;
     width: 200px;
     height: 70px;
+    padding: 10px;
+    font-family: "Segoe UI", sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.small-button{
+        background-color: #1d4263;
+    color:white;
+    border:2px solid #6a8dab;
+    border-radius: 10px;
+    width: 150px;
+    height: 40px;
     padding: 10px;
     font-family: "Segoe UI", sans-serif;
     font-weight: bold;
