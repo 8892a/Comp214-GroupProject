@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Create Job</title>
+</head>
+<body>
+<div class="hr_menu_card">
+    <h1>Create a New Job</h1>
+
+    {% if message %}<div class="msg-ok">{{ message }}</div>{% endif %}
+    {% if error %}<div class="msg-error">Warning: {{ error }}</div>{% endif %}
+
+    <form method="POST" action="{{ url_for('create_job') }}">
+        <div class="form-grid">
+            <div class="form-row">
+                <label>Job ID:</label>
+                <input type="text" name="job_id" placeholder="AS_MAN" value="{{ form.get('job_id', '') }}" required>
+            </div>
+            <div class="form-row">
+                <label>Title:</label>
+                <input type="text" name="job_title" placeholder="ASSISTANT MANAGER" value="{{ form.get('job_title', '') }}" required>
+            </div>
+            <div class="form-row">
+                <label>Minimum Salary:</label>
+                <input type="number" name="min_salary" placeholder="3500" value="{{ form.get('min_salary', '') }}" required>
+            </div>
+            <div class="form-row">
+                <label>Maximum Salary:</label>
+                <input type="number" name="max_salary" placeholder="5500" value="{{ form.get('max_salary', '') }}" required>
+            </div>
+        </div>
+        <button type="submit" class="small-button">CREATE JOB</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('job') }}"><button class="menu-button">Jobs Menu</button></a>
+</div>
+</body>
+</html>

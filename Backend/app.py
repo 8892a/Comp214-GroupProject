@@ -1,3 +1,4 @@
+from datetime import datetime, date
 from flask import Flask, render_template, request
 from pathlib import Path
 import oracledb
@@ -146,39 +147,6 @@ def update_job():
 
     return render_template(
         "actionsuccess.html", message="Job information successfuly updated!"
-    )
-
-@app.route("/departments", methods=["GET"])
-def department():
-    department_list = []
-    selected_id= request.args.get("department_id")
-    selected_department = None
-
-    connection = get_connection()
-    cursor = connection.cursor()
-
-    try:
-        cursor.execute(
-            """SELECT DEPARTMENT_ID, DEPARTMENT_NAME FROM HR_DEPARTMENTS ORDER BY DEPARTMENT_ID"""
-        )
-        department_list = cursor.fetchall()
-
-        if selected_id:
-            cursor.execute(
-                """SELECT DEPARTMENT_ID, DEPARTMENT_NAME, MANAGER_ID, LOCATION_ID FROM HR_DEPARTMENTS WHERE DEPARTMENT_ID = :department_id""",
-                {"department_id" : selected_id}
-            )
-            selected_department = cursor.fetchone()
-
-    finally:
-        cursor.close()
-        connection.close()
-
-    return render_template(
-        "departmentmenu.html",
-        department_list=department_list,
-        selected_id=selected_id,
-        selected_department=selected_department
     )
 
 if __name__ == "__main__":
