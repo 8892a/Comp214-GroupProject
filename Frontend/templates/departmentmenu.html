@@ -9,6 +9,32 @@
     <div class="hr_menu_card">
         <h1>Department Menu</h1>
         <h2>HR Management System</h2>
+        
+        <form method="GET" action="{{url_for('department')}}">
+            <label class="label" for="department_id">Select Department:</label>
+            <select name="department_id" id="department_id" required>
+                <option value="">Select a department</option>
+
+                {% for department in department_list %}
+                <option value="{{department[0]}}"
+                    {% if selected_id == department[0]|string %}selected{% endif %}>
+                    {{ department[0] }} - {{ department[1] }}
+                    </option>
+                {%endfor%}
+            </select>
+            <button class="small-button" type="submit" class="menu-button">View Department</button>
+        </form>
+
+        {% if selected_department %}
+        <div class=found_user_card>
+            <h2>Department Information</h2>
+
+            <h3>Department ID: {{selected_department[0]}}</h3>
+            <h3>Department Name: {{selected_department[1]}}</h3>
+            <h3>Manager ID: {{selected_department[2]}}</h3>
+            <h3>Location ID: {{selected_department[3]}}</h3>
+        </div>
+        {%endif%}
 
         <a href="{{url_for('home')}}">
             <button class="menu-button">Main Menu</button>
