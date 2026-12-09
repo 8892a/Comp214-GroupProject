@@ -18,6 +18,7 @@ DB_HOST = os.getenv("DB_HOST")
 DB_PORT = os.getenv("DB_PORT")
 DB_SERVICE = os.getenv("DB_SERVICE")
 
+
 def get_connection():
     connection = oracledb.connect(
         user= DB_USER,
@@ -67,11 +68,6 @@ def job():
         
         searched=searched
     )
-
-@app.route("/departments")
-def department():
-    return render_template("departmentmenu.html")
-
 
 @app.route("/identify-job", methods=["GET", "POST"])
 def identify_job():
@@ -150,6 +146,39 @@ def update_job():
 
     return render_template(
         "actionsuccess.html", message="Job information successfuly updated!"
+    )
+
+@app.route("/departments", methods=["GET"])
+def department():
+    department_list = []
+    selected_id= request.args.get("department_id")
+    selected_department = None
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    try:
+        cursor.execute(
+            """SELECT DEPARTMENT_ID, DEPARTMENT_NAME FROM HR_DEPARTMENTS ORDER BY DEPARTMENT_ID"""
+        )
+        department_list = cursor.fetchall()
+
+        if selected_id:
+            cursor.execute(
+                """SELECT DEPARTMENT_ID, DEPARTMENT_NAME, MANAGER_ID, LOCATION_ID FROM HR_DEPARTMENTS WHERE DEPARTMENT_ID = :department_id""",
+                {"department_id" : selected_id}
+            )
+            selected_department = cursor.fetchone()
+
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template(
+        "departmentmenu.html",
+        department_list=department_list,
+        selected_id=selected_id,
+        selected_department=selected_department
     )
 
 if __name__ == "__main__":
