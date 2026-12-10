@@ -172,7 +172,7 @@ def hire_employee():
             except (ValueError, oracledb.DatabaseError) as e:
                 connection.rollback()
                 # Show only the first line, e.g. "ORA-20001: Salary out of range"
-                error = str(e).split("\n")[0]
+                error = str(e)
 
         # These fill the three dropdown boxes:
         cursor.execute("SELECT JOB_ID, JOB_TITLE FROM HR_JOBS ORDER BY JOB_ID")
@@ -263,16 +263,18 @@ def employee_list():
         # When the user clicks Update on a row, that row's form is sent here (POST)
         if request.method == "POST":
             f = request.form
+            print("FORM DATA:",f.to_dict())
             emp_id = int(f["employee_id"])
             try:
                 salary = float(f["salary"]) if f["salary"] else None
                 cursor.execute(
                     """UPDATE HR_EMPLOYEES
                        SET SALARY = :salary,
+                            JOB_ID = :job_id,
                            PHONE_NUMBER = :phone,
                            EMAIL = :email
                        WHERE EMPLOYEE_ID = :emp_id""",
-                    {"salary": salary, "phone": f["phone"],
+                    {"salary": salary, "job_id": f["job_id"], "phone": f["phone"],
                      "email": f["email"], "emp_id": emp_id}
                 )
                 connection.commit()
@@ -282,6 +284,8 @@ def employee_list():
                 # e.g. "ORA-20001: Salary is outside the allowed range"
                 error = f"Employee {emp_id} was NOT updated. " + str(e).split("\n")[0]
 
+        cursor.execute("SELECT JOB_ID, JOB_TITLE FROM HR_JOBS ORDER BY JOB_ID")
+        jobs = cursor.fetchall()
         # Always load the fresh list of employees for the grid
         cursor.execute(
             """SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, JOB_ID,
@@ -294,7 +298,7 @@ def employee_list():
         cursor.close()
         connection.close()
 
-    return render_template("employee_list.html", employees=employees,
+    return render_template("employee_list.html", employees=employees, jobs=jobs,
                            message=message, error=error)
 
 if __name__ == "__main__":

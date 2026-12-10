@@ -9,10 +9,9 @@
     <div class="hr_menu_card">
         <h1>Employee Menu</h1>
         <h2>HR Management System</h2>
-        <a href="{{url_for('home')}}">
         <a href="{{ url_for('hire_employee') }}"><button class="menu-button">Hire Employee</button></a>
-        <a href="{{ url_for('employee_list') }}"><button class="menu-button">List / Update Employees</button></a>
-            <button class="menu-button">Main Menu</button>
+        <a href="{{ url_for('employee_list') }}"><button class="menu-button">Update Employees</button></a>
+            <a href="{{ url_for('home')}}"><button class="menu-button">Main Menu</button></a>
         </a>
     </div>
 </body>
