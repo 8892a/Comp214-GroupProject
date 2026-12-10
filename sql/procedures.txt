@@ -1,5 +1,4 @@
-
------ CHECK SALARY PROCEDURE ------
+----- CHECK SALARY PROCEDURE (called by the trigger) ------
 
 CREATE OR REPLACE PROCEDURE CHECK_SALARY_PC (
     p_job_id IN HR_JOBS.JOB_ID%TYPE,
@@ -8,7 +7,6 @@ CREATE OR REPLACE PROCEDURE CHECK_SALARY_PC (
 AS
     v_min_salary HR_JOBS.MIN_SALARY%TYPE;
     v_max_salary HR_JOBS.MAX_SALARY%TYPE;
-    
 BEGIN
     SELECT MIN_SALARY, MAX_SALARY
     INTO v_min_salary, v_max_salary
@@ -23,7 +21,49 @@ BEGIN
         );
     END IF;
 
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Invalid JOB_ID: ' || p_job_id);
 END;
 /
 
 
+----- EMPLOYEE HIRE PROCEDURE (Task 1-1) ------
+
+CREATE OR REPLACE PROCEDURE Employee_hire_sp (
+    p_first_name    IN hr_employees.first_name%TYPE,
+    p_last_name     IN hr_employees.last_name%TYPE,
+    p_email         IN hr_employees.email%TYPE,
+    p_salary        IN hr_employees.salary%TYPE,
+    p_hire_date     IN hr_employees.hire_date%TYPE,
+    p_phone         IN hr_employees.phone_number%TYPE,
+    p_job_id        IN hr_employees.job_id%TYPE,
+    p_manager_id    IN hr_employees.manager_id%TYPE,
+    p_department_id IN hr_employees.department_id%TYPE
+) IS
+BEGIN
+    INSERT INTO hr_employees
+        (employee_id, first_name, last_name, email, phone_number,
+         hire_date, job_id, salary, manager_id, department_id)
+    VALUES
+        (hr_employees_seq.NEXTVAL, p_first_name, p_last_name, p_email, p_phone,
+         p_hire_date, p_job_id, p_salary, p_manager_id, p_department_id);
+    COMMIT;
+END Employee_hire_sp;
+/
+
+
+----- NEW JOB PROCEDURE (Task 2-3) ------
+
+CREATE OR REPLACE PROCEDURE new_job (
+    p_job_id     IN hr_jobs.job_id%TYPE,
+    p_job_title  IN hr_jobs.job_title%TYPE,
+    p_min_salary IN hr_jobs.min_salary%TYPE,
+    p_max_salary IN hr_jobs.max_salary%TYPE
+) IS
+BEGIN
+    INSERT INTO hr_jobs (job_id, job_title, min_salary, max_salary)
+    VALUES (p_job_id, p_job_title, p_min_salary, p_max_salary);
+    COMMIT;
+END new_job;
+/
