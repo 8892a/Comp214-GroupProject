@@ -167,3 +167,13 @@ select {
 }
 .data-table th { background: #1d4263; color: white; padding: 6px; }
 .data-table td { border: 1px solid #6a8dab; padding: 6px; }
+
+.xwide-card { width: 1100px; max-width: 95%; }
+
+.grid-input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 6px;
+    font-size: 13px;
+}
