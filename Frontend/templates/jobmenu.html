@@ -9,6 +9,7 @@
     <div class="hr_menu_card">
         <h1>Jobs Management</h1>
         <h2>HR Management System</h2>
+                {% if error %}<div class="msg-error">Warning: {{ error }}</div>{% endif %}
 
         <a href="{{ url_for('home') }}">
             <button class="menu-button">Main Menu</button>
@@ -58,19 +59,19 @@
 
                 <div class="form-row">
                     <label>Job Title:</label>
-                    <input type="text" placeholder="Job Title" name="job_title" value="{{job_title}}">
+                    <input type="text" placeholder="Job Title" name="job_title" value="{{job_title}}" required>
                 </div>
             </div>
 
             <div class="form-grid">
                 <div class="form-row">
                     <label>Minimum Salary:</label>
-                    <input type="number" placeholder="Minimum Salary" name="min_salary" value="{{min_salary}}">
+                    <input type="number" placeholder="Minimum Salary" name="min_salary" value="{{min_salary}}" required>
                 </div>
 
                 <div class="form-row">
                     <label>Maximum Salary:</label>
-                    <input type="number" placeholder="Minimum Salary" name="max_salary" value="{{max_salary}}">
+                    <input type="number" placeholder="Maximum Salary" name="max_salary" value="{{max_salary}}" required>
                 </div>
             </div>
 

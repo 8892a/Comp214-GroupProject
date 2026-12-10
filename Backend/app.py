@@ -80,7 +80,7 @@ def identify_job():
 
     if request.method == "POST":
         searched = True
-        job_id = request.form.get("job_id")
+        job_id = request.form.get("job_id", "").strip().upper()
 
         connection = get_connection()
         cursor = connection.cursor()
@@ -125,6 +125,9 @@ def update_job():
     cursor = connection.cursor()
 
     try:
+        if int(min_salary) > int(max_salary):
+            raise ValueError("Minimum salary cannot be greater than maximum salary.")
+
         cursor.execute(
             """UPDATE HR_JOBS
                SET JOB_TITLE = :job_title,
@@ -140,6 +143,18 @@ def update_job():
         )
 
         connection.commit()
+
+    except (ValueError, oracledb.DatabaseError) as e:
+        connection.rollback()
+        return render_template(
+            "jobmenu.html",
+            job_title=job_title,
+            job_id=job_id,
+            min_salary=min_salary,
+            max_salary=max_salary,
+            searched=True,
+            error=str(e).split("\n")[0]
+        )
 
     finally:
         cursor.close()
@@ -172,7 +187,7 @@ def hire_employee():
             except (ValueError, oracledb.DatabaseError) as e:
                 connection.rollback()
                 # Show only the first line, e.g. "ORA-20001: Salary out of range"
-                error = str(e)
+                error = str(e).split("\n")[0]
 
         # These fill the three dropdown boxes:
         cursor.execute("SELECT JOB_ID, JOB_TITLE FROM HR_JOBS ORDER BY JOB_ID")
@@ -263,7 +278,7 @@ def employee_list():
         # When the user clicks Update on a row, that row's form is sent here (POST)
         if request.method == "POST":
             f = request.form
-            print("FORM DATA:",f.to_dict())
+            
             emp_id = int(f["employee_id"])
             try:
                 salary = float(f["salary"]) if f["salary"] else None
