@@ -1,0 +1,29 @@
+
+----- CHECK SALARY PROCEDURE ------
+
+CREATE OR REPLACE PROCEDURE CHECK_SALARY_PC (
+    p_job_id IN HR_JOBS.JOB_ID%TYPE,
+    p_salary IN HR_EMPLOYEES.SALARY%TYPE
+)
+AS
+    v_min_salary HR_JOBS.MIN_SALARY%TYPE;
+    v_max_salary HR_JOBS.MAX_SALARY%TYPE;
+    
+BEGIN
+    SELECT MIN_SALARY, MAX_SALARY
+    INTO v_min_salary, v_max_salary
+    FROM HR_JOBS
+    WHERE JOB_ID = p_job_id;
+
+    IF p_salary < v_min_salary OR p_salary > v_max_salary THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'Salary must be between ' || v_min_salary ||
+            ' and ' || v_max_salary
+        );
+    END IF;
+
+END;
+/
+
+
