@@ -252,6 +252,50 @@ def create_job():
 
     return render_template("jobcreate.html", message=message, error=error, form=request.form)
 
+@app.route("/employee/list", methods=["GET", "POST"])
+def employee_list():
+    message = None
+    error = None
+
+    connection = get_connection()
+    cursor = connection.cursor()
+    try:
+        # When the user clicks Update on a row, that row's form is sent here (POST)
+        if request.method == "POST":
+            f = request.form
+            emp_id = int(f["employee_id"])
+            try:
+                salary = float(f["salary"]) if f["salary"] else None
+                cursor.execute(
+                    """UPDATE HR_EMPLOYEES
+                       SET SALARY = :salary,
+                           PHONE_NUMBER = :phone,
+                           EMAIL = :email
+                       WHERE EMPLOYEE_ID = :emp_id""",
+                    {"salary": salary, "phone": f["phone"],
+                     "email": f["email"], "emp_id": emp_id}
+                )
+                connection.commit()
+                message = f"Employee {emp_id} updated successfully!"
+            except (ValueError, oracledb.DatabaseError) as e:
+                connection.rollback()
+                # e.g. "ORA-20001: Salary is outside the allowed range"
+                error = f"Employee {emp_id} was NOT updated. " + str(e).split("\n")[0]
+
+        # Always load the fresh list of employees for the grid
+        cursor.execute(
+            """SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, JOB_ID,
+                      SALARY, PHONE_NUMBER, EMAIL
+               FROM HR_EMPLOYEES
+               ORDER BY EMPLOYEE_ID"""
+        )
+        employees = cursor.fetchall()
+    finally:
+        cursor.close()
+        connection.close()
+
+    return render_template("employee_list.html", employees=employees,
+                           message=message, error=error)
 
 if __name__ == "__main__":
     app.run(debug=True)
